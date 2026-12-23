@@ -102,7 +102,6 @@ body {
   }
 }
 
-/* ---------- W02-P3: แถบค้นหา ---------- */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -122,16 +121,13 @@ body {
 .toolbar input {
   flex: 1;
   min-width: 200px;
-
-
-
-  /* ---------- W02-P4: สรุปจํา นวน ---------- */
-.summary {
-color: #555;
-font-weight: bold;
 }
 
-/* ---------- W02-P5: ปุ่มยืม/คืน ---------- */
+.summary {
+  color: #555;
+  font-weight: bold;
+}
+
 .btn {
   display: block;
   margin-top: 12px;
@@ -148,4 +144,18 @@ font-weight: bold;
   background: #163a5a;
 }
 
+.message {
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  color: #666;
+  background: white;
+  border: 1px dashed #c5ced8;
+  border-radius: 8px;
+}
+
+.message.error {
+  color: #a12a35;
+  background: #fdf0f1;
+  border-color: #f1b8be;
 }

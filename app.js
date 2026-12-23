@@ -1,14 +1,27 @@
-// ---------- P1: ข้อมูลอุปกรณ์ ----------
-const equipments = [
-  { id: 1, name: "กล้อง Canon EOS R50", category: "กล้อง", status: "available" },
-  { id: 2, name: "ขาตั้งกล้อง", category: "กล้อง", status: "borrowed" },
-  { id: 3, name: "โปรเจกเตอร์ Epson", category: "นำเสนอ", status: "available" },
-  { id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
-  { id: 5, name: "Arduino Uno Kit", category: "อิเล็กทรอนิกส์", status: "borrowed" },
-  { id: 6, name: "โน้ตบุ๊ก", category: "คอมพิวเตอร์", status: "available" },
-];
+// ---------- W03-P1: โหลดข้อมูลจากไฟล์ JSON ----------
+let equipments = [];
 
-console.table(equipments);
+function showMessage(text, isError = false) {
+  const message = document.createElement("p");
+  message.className = isError ? "message error" : "message";
+  message.textContent = text;
+  grid.replaceChildren(message);
+}
+
+async function loadEquipments() {
+  showMessage("กำลังโหลด...");
+  try {
+    const response = await fetch("data/equipment.json");
+    if (!response.ok) {
+      throw new Error(`โหลดข้อมูลไม่สำเร็จ (HTTP ${response.status})`);
+    }
+    equipments = await response.json();
+    return true;
+  } catch (error) {
+    showMessage(error.message, true);
+    return false;
+  }
+}
 
 // ---------- P2: สร้างการ์ดจากข้อมูล ----------
 const grid = document.querySelector("#card-grid");
@@ -62,6 +75,16 @@ function applyFilters() {
 searchInput.addEventListener("input", applyFilters);
 
 // ---------- P4: กรองตามหมวด และนับจำนวน ----------
+function fillCategories() {
+  const categories = [...new Set(equipments.map((item) => item.category))];
+  categories.forEach((name) => {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    categorySelect.append(option);
+  });
+}
+
 function updateSummary(list) {
   const available = list.reduce(
     (count, item) => (item.status === "available" ? count + 1 : count),
@@ -100,5 +123,12 @@ function loadStatus() {
 }
 
 // ---------- เริ่มทำงาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
-loadStatus();
-applyFilters();
+async function start() {
+  const ok = await loadEquipments();
+  if (!ok) return;
+  loadStatus();
+  fillCategories();
+  applyFilters();
+}
+
+start();
