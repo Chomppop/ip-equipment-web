@@ -122,4 +122,13 @@ body {
 .toolbar input {
   flex: 1;
   min-width: 200px;
+
+
+
+  /* ---------- W02-P4: สรุปจํา นวน ---------- */
+.summary {
+color: #555;
+font-weight: bold;
+}
+
 }

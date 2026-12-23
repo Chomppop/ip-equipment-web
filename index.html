@@ -22,10 +22,17 @@
 
   <div class="toolbar">
     <input id="search" type="search" placeholder="ค้นหาชื่ออุปกรณ์...">
+    <select id="category">
+      <option value="">ทุกหมวด</option>
+      <option value="กล้อง">กล้อง</option>
+      <option value="นำเสนอ">นำเสนอ</option>
+      <option value="เสียง">เสียง</option>
+      <option value="อิเล็กทรอนิกส์">อิเล็กทรอนิกส์</option>
+      <option value="คอมพิวเตอร์">คอมพิวเตอร์</option>
+    </select>
+    <span id="summary" class="summary"></span>
   </div>
-
-    <section id="card-grid" class="card-grid"></section>
-    
+  <section id="card-grid" class="card-grid"></section>  
   </main>
 
   <footer class="site-footer">

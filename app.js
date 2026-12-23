@@ -37,18 +37,33 @@ function render(list) {
   grid.replaceChildren(...cards);
 }
 
-// ---------- P3: ค้นหาอุปกรณ์ ----------
+// ---------- P3 & P4: กรองข้อมูล ค้นหา และนับจำนวน ----------
 const searchInput = document.querySelector("#search");
+const categorySelect = document.querySelector("#category");
+const summary = document.querySelector("#summary");
+
+function updateSummary(list) {
+  const available = list.reduce(
+    (count, item) => (item.status === "available" ? count + 1 : count),
+    0
+  );
+  summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
+}
 
 function applyFilters() {
   const keyword = searchInput.value.trim().toLowerCase();
-  const filtered = equipments.filter((item) =>
-    item.name.toLowerCase().includes(keyword)
-  );
-  render(filtered);
+  const selected = categorySelect.value;
+  const result = equipments.filter((item) => {
+    const matchName = item.name.toLowerCase().includes(keyword);
+    const matchCategory = selected === "" || item.category === selected;
+    return matchName && matchCategory;
+  });
+  render(result);
+  updateSummary(result);
 }
 
 searchInput.addEventListener("input", applyFilters);
+categorySelect.addEventListener("change", applyFilters);
 
 // ---------- เริ่มทำงาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
 applyFilters();
